@@ -143,8 +143,14 @@ export async function createTomatoApp(
 
   const app = express();
   app.disable('x-powered-by');
+  const helmetFn = (
+    typeof helmet === 'function'
+      ? helmet
+      : (helmet as unknown as { default: (opts?: Record<string, unknown>) => express.RequestHandler })
+          .default
+  ) as (opts?: Record<string, unknown>) => express.RequestHandler;
   app.use(
-    helmet({
+    helmetFn({
       contentSecurityPolicy: false, // Allows Swagger UI inline assets at /docs
     }),
   );
