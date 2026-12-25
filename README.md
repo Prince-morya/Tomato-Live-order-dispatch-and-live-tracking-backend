@@ -8,10 +8,11 @@ Designed for **50,000+ orders/day in one city**: async queue-driven dispatch, ze
 
 ## Live Links & Docs
 
-- **OpenAPI Swagger UI**: `/docs`
-- **OpenAPI 3.1 JSON**: `/openapi.json`
+- **Live API**: https://tomato-live-backend-u5el.onrender.com
+- **OpenAPI Swagger UI**: https://tomato-live-backend-u5el.onrender.com/docs (`/docs`)
+- **OpenAPI 3.1 JSON**: https://tomato-live-backend-u5el.onrender.com/openapi.json (`/openapi.json`)
 - **Liveness / Readiness**: `/health` and `/ready`
-- **Realtime Tracking**: `GET /api/orders/:id/track` (SSE) & `ws://<host>/ws/orders/:id/track?token=<jwt>` (WebSocket)
+- **Realtime Tracking**: `GET /api/orders/:id/track` (SSE) & `wss://tomato-live-backend-u5el.onrender.com/ws/orders/:id/track?token=<jwt>` (WebSocket)
 - **Architecture & Diagrams**: [ARCHITECTURE.md](./ARCHITECTURE.md)
 
 ---
