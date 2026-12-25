@@ -262,7 +262,17 @@ export async function createTomatoApp(
   // OpenAPI Docs at /docs
   const openApiSpec = buildOpenApiSpec();
   app.get('/openapi.json', (_req, res) => res.json(openApiSpec));
-  app.use('/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec, { customSiteTitle: 'Tomato Live API Docs' }));
+  app.use(
+    '/docs',
+    swaggerUi.serve,
+    swaggerUi.setup(openApiSpec, {
+      customSiteTitle: 'Tomato Live API Docs',
+      swaggerOptions: {
+        validatorUrl: null,
+      },
+      customCss: '.swagger-ui .topbar .download-url-wrapper { display: none; }',
+    }),
+  );
 
   // --- Auth Routes ---
   app.post(
