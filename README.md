@@ -143,12 +143,16 @@ Obtain a JWT via `POST /api/auth/login` with `{"email": "...", "password": "<DEM
 
 ---
 
-## Deployment (Render / Railway / Fly.io)
+## Deployment (Render — Live)
 
-A ready-to-use [`render.yaml`](./render.yaml) blueprint is included:
-1. Push this repo to GitHub.
-2. Connect the repo on Render as a **Blueprint** or **Web Service** (`npm ci && npm run build` / `node dist/server.js`).
-3. Set `PAYMENT_WEBHOOK_SECRET`, `DEMO_PASSWORD`, and `ENABLE_EVAL_HOOKS=true` in the service environment variables.
+- **Live Production URL**: https://tomato-live-backend-u5el.onrender.com
+- **Swagger UI**: https://tomato-live-backend-u5el.onrender.com/docs
+- **Blueprint**: [`render.yaml`](./render.yaml) (`buildCommand: npm ci --include=dev && npm run build`, `startCommand: node dist/server.js`, `healthCheckPath: /health`)
+
+To redeploy on Render from your repo:
+1. Open the Render dashboard for `tomato-live-backend`.
+2. Ensure env vars are set: `ENABLE_EVAL_HOOKS=true`, `PAYMENT_WEBHOOK_SECRET`, and `DEMO_PASSWORD`.
+3. Click **Manual Deploy → Deploy latest commit** (or connect your GitHub account for auto-deploy on push).
 4. Optionally attach managed PostgreSQL (`DATABASE_URL`) and Redis (`REDIS_URL`) to activate the distributed multi-node adapters automatically.
 
 ---

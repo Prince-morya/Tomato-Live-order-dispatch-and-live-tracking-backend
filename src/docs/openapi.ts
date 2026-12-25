@@ -7,7 +7,10 @@ export function buildOpenApiSpec() {
       description:
         'High-concurrency order dispatch and real-time tracking backend. Features async queue-driven dispatch, atomic double-assignment prevention, 30s offer timeouts, 60s rider offline detection, HMAC-SHA256 payment webhooks, SSE & WebSocket live tracking with dynamic ETA, grounded tool-calling AI support, route batching, surge-aware assignment, and sliding-window rate limiting.',
     },
-    servers: [{ url: '/', description: 'Current host' }],
+    servers: [
+      { url: '/', description: 'Current host' },
+      { url: 'https://tomato-live-backend-u5el.onrender.com', description: 'Production (Render)' },
+    ],
     components: {
       securitySchemes: {
         bearerAuth: {

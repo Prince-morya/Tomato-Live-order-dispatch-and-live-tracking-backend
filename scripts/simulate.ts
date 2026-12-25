@@ -3,6 +3,7 @@
  *
  * Usage:
  *   npm run simulate -- --url http://localhost:3000 --riders 100 --orders 200 --secret <your_webhook_secret>
+ *   npm run simulate -- --url https://tomato-live-backend-u5el.onrender.com --riders 100 --orders 200 --secret <your_webhook_secret>
  *
  * Verifies:
  *   - ZERO double assignments (no order assigned to > 1 rider)

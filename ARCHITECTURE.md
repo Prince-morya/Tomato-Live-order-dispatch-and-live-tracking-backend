@@ -1,5 +1,7 @@
 # Tomato Live — Architecture & Design
 
+> **Live Deployment (Render)**: https://tomato-live-backend-u5el.onrender.com · **OpenAPI Docs**: https://tomato-live-backend-u5el.onrender.com/docs
+
 This document details the system architecture, data model, concurrency guarantees, and key trade-offs behind **Tomato Live**, designed to handle **50,000+ orders/day in one city** with sub-second dispatch, zero double assignments, strict rider capacity limits, and live customer tracking with dynamic ETA.
 
 ---
